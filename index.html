@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People Analytics · Diseño del curso virtual</title>
+<style>
+  :root{
+    --navy:#0f2a47; --navy-2:#173c63; --ink:#1d2733; --muted:#5d6b7a; --line:#dfe4ea;
+    --paper:#f6f4ef; --card:#ffffff;
+    --u1:#d9922e; --u2:#5f9e63; --u3:#cf6a4c; --u4:#7d6bc7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI",Calibri,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  header{background:var(--navy);color:#fff;padding:36px 0 40px}
+  .inst{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#a9bed6}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:46px;margin:10px 0 6px}
+  .sub{color:#d6e1ee;font-size:17px}
+  .prof{margin-top:18px;font-size:14px;color:#a9bed6}
+  .prof b{color:#fff;font-weight:600}
+  section{padding:36px 0 8px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:26px;margin:0 0 14px;color:var(--navy)}
+  .kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .goal{background:var(--card);border-left:5px solid var(--navy);padding:22px 26px;border-radius:4px;font-family:Georgia,serif;font-size:21px;line-height:1.5;color:var(--navy)}
+  .goal-note{margin:12px 2px 0;color:var(--muted);font-size:15px}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font-size:14px;color:var(--muted)}
+  .facts b{color:var(--ink);font-weight:600}
+  /* timeline */
+  .weeks{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:6px}
+  .wk{font-size:11px;color:var(--muted);text-align:center}
+  .bar{display:grid;grid-template-columns:3fr 4fr 4fr 3fr;gap:3px;margin-top:4px}
+  .seg{border:0;cursor:pointer;color:#fff;text-align:left;padding:12px 14px;border-radius:4px;font:inherit;font-size:14px;line-height:1.3;opacity:.72;transition:opacity .15s, transform .15s}
+  .seg b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;opacity:.9}
+  .seg:hover{opacity:.8}
+  .seg[aria-selected="true"]{opacity:1;transform:translateY(-2px);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+  .seg:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+  .marks{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:6px;height:18px}
+  .mk{display:flex;justify-content:center;gap:3px}
+  .dot{width:9px;height:9px;border-radius:50%;margin-top:4px}
+  .legend{font-size:13px;color:var(--muted);margin-top:4px}
+  /* unit panel */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:6px;margin-top:22px;overflow:hidden}
+  .ph{padding:22px 26px;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:flex-start}
+  .num{flex:none;width:52px;height:52px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:24px}
+  .ph h3{margin:0;font-family:Georgia,serif;font-weight:normal;font-size:23px;color:var(--navy)}
+  .ph .w{font-size:13px;color:var(--muted);margin-top:2px}
+  .pb{padding:20px 26px 26px}
+  .oe{font-size:17px;margin:0 0 6px}
+  .aporte{font-size:14px;color:var(--muted);margin:0 0 20px}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .act{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:#fcfcfb}
+  .tag{display:inline-block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;padding:3px 8px;border-radius:3px;background:#eef2f6;color:var(--navy-2)}
+  .act h4{margin:10px 0 6px;font-size:16px}
+  .act p{margin:0;font-size:14.5px}
+  .act .why{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--muted)}
+  .act .when{float:right;font-size:12px;color:var(--muted)}
+  /* matrix */
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px;border:1px solid var(--line)}
+  th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:10px 12px;font-size:13px}
+  td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+  td:first-child{font-weight:600;white-space:nowrap}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+  footer{padding:34px 0 40px;font-size:13px;color:var(--muted)}
+  @media (max-width:760px){
+    h1{font-size:34px}.goal{font-size:18px}.acts{grid-template-columns:1fr}
+    .seg{font-size:12px;padding:10px 8px}.wk{font-size:9px}
+    td:first-child{white-space:normal}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="inst">Universidad Católica San Pablo · Escuela Profesional de Administración de Negocios</div>
+    <h1>People Analytics</h1>
+    <div class="sub">Diseño de la estructura del curso virtual en Moodle</div>
+    <div class="prof">Prof. <b>Alexis Paúl Salinas Rojas</b> · Trabajo 1 del Taller de Diseño y Elaboración de Plataformas Virtuales con Moodle (PUCP)</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="kicker">Objetivo general del curso</div>
+    <div class="goal">Analizar datos de gestión de personas con Excel y Power BI, aplicando principios éticos y de protección de datos personales, para fundamentar decisiones de gestión del talento.</div>
+    <p class="goal-note">Al terminar el curso, el estudiante debe poder sustentar con datos una recomendación sobre la gestión de personas de una organización, cuidando qué información usa y cómo la usa.</p>
+    <div class="facts">
+      <span><b>10.° semestre</b> · Administración de Negocios</span>
+      <span><b>Modalidad virtual</b> · 14 semanas</span>
+      <span><b>Herramientas</b> · Moodle, Excel y Power BI</span>
+      <span><b>Estudiantes</b> · turno noche, la mayoría trabaja de día</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ruta del curso</h2>
+    <div class="legend">Selecciona una unidad para ver su objetivo específico y sus actividades en Moodle. Los puntos marcan la semana de cada actividad.</div>
+    <div class="weeks" aria-hidden="true">
+      <span class="wk">S1</span><span class="wk">S2</span><span class="wk">S3</span><span class="wk">S4</span><span class="wk">S5</span><span class="wk">S6</span><span class="wk">S7</span><span class="wk">S8</span><span class="wk">S9</span><span class="wk">S10</span><span class="wk">S11</span><span class="wk">S12</span><span class="wk">S13</span><span class="wk">S14</span>
+    </div>
+    <div class="bar" role="tablist" aria-label="Unidades del curso" id="bar"></div>
+    <div class="marks" id="marks" aria-hidden="true"></div>
+    <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>Coherencia del diseño</h2>
+    <div class="legend" style="margin-bottom:12px">Cada objetivo específico aporta una parte del objetivo general, y cada unidad tiene al menos una actividad de Moodle que lo trabaja.</div>
+    <table>
+      <thead><tr><th>Unidad</th><th>Objetivo específico</th><th>Actividades en Moodle</th><th>Aporte al objetivo general</th></tr></thead>
+      <tbody id="matrix"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">People Analytics · Universidad Católica San Pablo, Arequipa · Prof. Alexis Paúl Salinas Rojas · Diciembre de 2026</div>
+</footer>
+
+<script>
+const U=[
+ {n:1,color:"var(--u1)",name:"Fundamentos y ética de People Analytics",weeks:"Semanas 1 a 3",
+  oe:"Comprender el alcance de People Analytics y los principios éticos y legales de protección de datos personales para recopilar y depurar datos de colaboradores de forma responsable.",
+  aporte:"Da la base ética y legal: qué datos se pueden usar y cómo tratarlos.",
+  acts:[
+   {type:"Cuestionario",wk:[3],t:"Control de lectura de la Unidad 1",d:"Ocho preguntas de opción múltiple, verdadero o falso y emparejamiento sobre el concepto de People Analytics, los niveles de análisis y la Ley 29733. Tiene 20 minutos, dos intentos y retroalimentación al cierre.",w:"Comprueba que los conceptos básicos están claros antes de pasar al caso."},
+   {type:"Tarea",wk:[3],t:"Caso 1: El dato que no debí guardar",d:"El estudiante recibe una base ficticia de 60 colaboradores, clasifica sus 20 campos según la Ley 29733, la depura y seudonimiza en Excel y redacta un protocolo ético de cinco reglas.",w:"Aplica los principios al recopilar y depurar datos de colaboradores."}]},
+ {n:2,color:"var(--u2)",name:"Modelos analíticos de rotación y retención",weeks:"Semanas 4 a 7",
+  oe:"Aplicar el análisis descriptivo y predictivo a datos de rotación y retención para identificar los factores que explican la salida de colaboradores.",
+  aporte:"Desarrolla la capacidad de analizar datos de personas con Excel y Power BI.",
+  acts:[
+   {type:"Foro",wk:[6],t:"¿Usarías un modelo que predice quién va a renunciar?",d:"Cada estudiante publica su postura sobre los usos y los límites de un modelo predictivo de rotación y responde a dos compañeros.",w:"Prepara el criterio para interpretar estos modelos sin tomarlos como verdad absoluta."},
+   {type:"Tarea",wk:[7],t:"Caso 2: ¿Por qué se nos va la gente?",d:"Con datos de rotación de una empresa arequipeña, construye un tablero en Power BI por área, antigüedad y motivo de salida, y entrega un informe de una página que interpreta esos patrones y los resultados de un modelo predictivo de retención.",w:"Es la actividad central: identifica los factores de salida con análisis descriptivo y predictivo."}]},
+ {n:3,color:"var(--u3)",name:"Decisiones basadas en datos",weeks:"Semanas 8 a 11",
+  oe:"Seleccionar métricas clave de gestión de personas y comunicar hallazgos con datos para sustentar decisiones sobre el desempeño y la mejora continua.",
+  aporte:"Convierte el análisis en decisiones de gestión comunicadas con claridad.",
+  acts:[
+   {type:"Cuestionario",wk:[10],t:"Control de la Unidad 3",d:"Casos breves en los que el estudiante elige la métrica adecuada para una decisión y lee un tablero de desempeño.",w:"Verifica que sabe seleccionar indicadores según lo que se quiere decidir."},
+   {type:"Tarea",wk:[11],t:"Caso 3: La reunión con el Gerente",d:"Prepara un tablero y graba un video de máximo cinco minutos en el que recomienda a un gerente una acción sobre el desempeño, sustentada en tres a cinco indicadores.",w:"Trabaja la comunicación de hallazgos para sustentar una decisión."}]},
+ {n:4,color:"var(--u4)",name:"Ética, responsabilidad social corporativa y proyecto final",weeks:"Semanas 12 a 14",
+  oe:"Diseñar un proyecto de People Analytics éticamente responsable que integre datos, análisis y una recomendación de gestión con impacto en la persona y en la organización.",
+  aporte:"Integra todo lo aprendido y evidencia el logro del objetivo general.",
+  acts:[
+   {type:"Foro",wk:[12],t:"Los límites éticos de la analítica de personas",d:"A partir de un caso de uso de datos o inteligencia artificial para evaluar colaboradores, cada estudiante analiza los riesgos para la persona y propone un límite.",w:"Lo que salga del foro se incorpora como criterio ético en el proyecto."},
+   {type:"Tarea",wk:[13,14],t:"Proyecto final de People Analytics",d:"Se entrega en dos momentos: un avance en la semana 13, con retroalimentación del docente, y el proyecto completo en la semana 14 (base depurada, tablero, recomendación y análisis ético), que se sustenta en vivo.",w:"Es el producto donde el estudiante diseña y sustenta el proyecto completo."}]}
+];
+const bar=document.getElementById('bar'), panel=document.getElementById('panel'), marks=document.getElementById('marks'), matrix=document.getElementById('matrix');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+U.forEach((u,i)=>{
+  const b=document.createElement('button');
+  b.className='seg';b.setAttribute('role','tab');b.id='tab'+u.n;b.style.background=u.color;
+  b.innerHTML='<b>Unidad '+u.n+'</b>'+esc(u.name);
+  b.addEventListener('click',()=>select(i));
+  b.addEventListener('keydown',e=>{if(e.key==='ArrowRight')select((i+1)%U.length,true);if(e.key==='ArrowLeft')select((i+U.length-1)%U.length,true);});
+  bar.appendChild(b);
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td><span class="sw" style="background:'+u.color+'"></span>Unidad '+u.n+'</td><td>'+esc(u.oe)+'</td><td>'+u.acts.map(a=>esc(a.type)+': '+esc(a.t)).join('<br>')+'</td><td>'+esc(u.aporte)+'</td>';
+  matrix.appendChild(tr);
+});
+for(let w=1;w<=14;w++){
+  const c=document.createElement('div');c.className='mk';
+  U.forEach(u=>u.acts.forEach(a=>{if(a.wk.includes(w)){const d=document.createElement('span');d.className='dot';d.style.background=u.color;d.title=a.type+': '+a.t;c.appendChild(d);}}));
+  marks.appendChild(c);
+}
+function select(i,focus){
+  const u=U[i];
+  [...bar.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;});
+  if(focus)bar.children[i].focus();
+  panel.setAttribute('aria-labelledby','tab'+u.n);
+  panel.innerHTML='<div class="ph"><div class="num" style="background:'+u.color+'">'+u.n+'</div><div><h3>'+esc(u.name)+'</h3><div class="w">'+u.weeks+'</div></div></div>'+
+   '<div class="pb"><div class="kicker">Objetivo específico</div><p class="oe">'+esc(u.oe)+'</p><p class="aporte">Aporte al objetivo general: '+esc(u.aporte)+'</p>'+
+   '<div class="kicker">Actividades en Moodle</div><div class="acts">'+u.acts.map(a=>
+     '<div class="act"><span class="tag">'+a.type+'</span><span class="when">Semana '+a.wk.join(' y ')+'</span><h4>'+esc(a.t)+'</h4><p>'+esc(a.d)+'</p><div class="why">'+esc(a.w)+'</div></div>').join('')+'</div></div>';
+}
+select(0);
+</script>
+</body>
+</html>
